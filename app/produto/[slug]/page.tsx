@@ -1,0 +1,18 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Check, Heart, ShieldCheck, Star, Truck } from "lucide-react";
+import { ProductActions } from "@/components/product-actions";
+import { ProductInformation } from "@/components/product-information";
+import { ProductCard } from "@/components/product-card";
+import { OptimizedImage } from "@/components/optimized-image";
+import { findProduct, formatPrice, imageUrl, products } from "@/lib/products";
+
+export function generateStaticParams() { return products.map((product) => ({ slug: product.slug })); }
+
+export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const product = findProduct(slug);
+  if (!product) notFound();
+  const related = products.filter((item) => item.id !== product.id && item.categorySlug === product.categorySlug).slice(0, 3);
+  return <div className="page-wrap interior-page"><nav className="breadcrumbs"><Link href="/">Início</Link><span>/</span><Link href={`/categoria/${product.categorySlug}`}>{product.category}</Link><span>/</span><span>{product.name}</span></nav><section className="product-detail"><div className="product-gallery"><div className="gallery-thumbnails"><button className="thumb selected"><OptimizedImage src={imageUrl(product.image, 180)} width={180} height={180} alt="" /></button><button className="thumb"><OptimizedImage src={imageUrl(product.image, 180)} width={180} height={180} alt="" /></button><button className="thumb"><OptimizedImage src={imageUrl(product.image, 180)} width={180} height={180} alt="" /></button></div><div className="main-product-image"><OptimizedImage src={imageUrl(product.image, 1100)} width={1100} height={900} alt={product.name} priority sizes="(max-width: 760px) 100vw, 55vw" /><span className="image-counter">1 / 3</span></div></div><div className="product-detail-copy"><div className="product-detail-category">{product.category}</div><h1>{product.name}</h1><div className="detail-rating"><span><Star size={15} fill="currentColor" /> {product.rating}</span> <a href="#avaliacoes">{product.reviews} avaliações</a></div><div className="detail-price">{formatPrice(product.price)}<span>à vista no Pix</span></div><div className="installment-copy">ou em até 10x de {formatPrice(product.price / 10)} sem juros</div><div className="color-choice"><span>Cor: <b>{product.color}</b></span><button aria-label={`Cor ${product.color}`} className="color-swatch" /></div><div className="delivery-box"><div className="delivery-heading"><Truck size={19} /><b>Receba em casa</b></div><p>Consulte prazo e valor de entrega para sua região.</p><form className="cep-form"><input aria-label="CEP" placeholder="00000-000" /><button type="button">Consultar</button></form></div><ProductActions product={product} /><div className="trust-points"><span><ShieldCheck size={17} /> Compra segura</span><span><Check size={17} /> Produto selecionado</span><span><Heart size={17} /> Feito para você</span></div><div className="description-block"><h2>Sobre o produto</h2><p>{product.description} Uma escolha especial que une qualidade, praticidade e um toque de personalidade à sua rotina.</p></div></div></section><ProductInformation product={product} /><section className="section related-section"><div className="section-heading"><div><div className="eyebrow muted">Você também pode gostar</div><h2>Continue descobrindo</h2></div></div><div className="product-grid">{(related.length ? related : products.filter((item) => item.id !== product.id).slice(0, 4)).map((item) => <ProductCard product={item} key={item.id} />)}</div></section></div>;
+}
