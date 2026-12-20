@@ -25,7 +25,7 @@ export function SiteHeader() {
     <div className="announcement"><span className="truck-mark">↗</span> Comprou, chegou!</div>
     <div className="header-main page-wrap">
       <button aria-label="Abrir menu" className="mobile-menu icon-button" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
-      <Link href="/" className="wordmark" aria-label="Buunpo página inicial">buunpo<span>⌣</span></Link>
+      <Link href="/" className="wordmark" aria-label="Ecommerce página inicial">ecommerce<span>⌣</span></Link>
       <button className="location-button"><MapPin size={19} /><span>Informe seu CEP</span><span className="tiny-chevron">⌄</span></button>
       <form className="search-form" onSubmit={submit} role="search"><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="O que você está procurando?" aria-label="Buscar produtos" /><Button size="icon" aria-label="Buscar"><Search size={19} /></Button></form>
       <button className="account-button"><UserRound size={21} /><span>Minha conta</span><span className="tiny-chevron">⌄</span></button>

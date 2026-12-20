@@ -6,7 +6,7 @@ import type { Product } from "@/lib/products";
 type CartLine = { product: Product; quantity: number };
 type CartContextValue = { lines: CartLine[]; add: (product: Product) => void; setQuantity: (id: string, quantity: number) => void; remove: (id: string) => void; ready: boolean };
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "buunpo-cart-v1";
+const STORAGE_KEY = "ecommerce-cart-v1";
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);

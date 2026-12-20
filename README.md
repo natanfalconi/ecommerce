@@ -1,4 +1,4 @@
-# Buunpo storefront
+# Ecommerce storefront
 
 Protótipo visual de ecommerce feito com Next.js, React, TypeScript e Tailwind CSS. O carrinho usa armazenamento local do navegador; não há API, banco de dados ou checkout conectado.
 
